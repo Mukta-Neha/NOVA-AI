@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-white text-zinc-900 dark:bg-[#212121] dark:text-zinc-100 transition-colors duration-200;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-300 dark:bg-zinc-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-zinc-400 dark:bg-zinc-600;
+}
+
+/* Markdown prose formatting inside AI messages */
+.markdown-body {
+  @apply text-[15px] leading-7 break-words;
+}
+
+.markdown-body > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body p {
+  @apply my-3;
+}
+
+.markdown-body h1 {
+  @apply text-2xl font-bold mt-6 mb-3 tracking-tight;
+}
+
+.markdown-body h2 {
+  @apply text-xl font-semibold mt-5 mb-2.5 tracking-tight;
+}
+
+.markdown-body h3 {
+  @apply text-lg font-semibold mt-4 mb-2;
+}
+
+.markdown-body h4 {
+  @apply text-base font-semibold mt-3 mb-1.5;
+}
+
+.markdown-body ul {
+  @apply list-disc pl-6 my-3 space-y-1.5;
+}
+
+.markdown-body ol {
+  @apply list-decimal pl-6 my-3 space-y-1.5;
+}
+
+.markdown-body li > p {
+  @apply my-1;
+}
+
+.markdown-body blockquote {
+  @apply border-l-4 border-brand-500/70 pl-4 py-0.5 my-3 text-zinc-600 dark:text-zinc-300 italic bg-zinc-50 dark:bg-zinc-800/40 rounded-r-lg;
+}
+
+.markdown-body a {
+  @apply text-brand-600 dark:text-emerald-400 underline underline-offset-2 hover:opacity-80;
+}
+
+.markdown-body hr {
+  @apply my-5 border-zinc-200 dark:border-zinc-700;
+}
+
+.markdown-body table {
+  @apply w-full border-collapse my-4 text-sm overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-700;
+}
+
+.markdown-body thead {
+  @apply bg-zinc-100 dark:bg-zinc-800;
+}
+
+.markdown-body th,
+.markdown-body td {
+  @apply border border-zinc-200 dark:border-zinc-700 px-3 py-2 text-left;
+}
+
+.markdown-body th {
+  @apply font-semibold;
+}
+
+.markdown-body :not(pre) > code {
+  @apply font-mono text-[13px] px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-rose-600 dark:text-emerald-300 border border-zinc-200/70 dark:border-zinc-700/70;
+}
